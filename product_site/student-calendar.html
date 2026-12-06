@@ -131,10 +131,45 @@ Description: Product website Calendar
                         <!--View all tasks-->
                         <h3>View All</h3>
                     </section>
+
+                    <!--Course Grade Tracker Section-->
+                    <section id="courseTracker">
+
+                        <h2>Course Grade Tracker</h2>
+
+                        <p>Keep track of your courses, professors,
+                            and current grades.</p>
+
+                        <!--Form for adding a new course-->
+                        <form id="courseForm">
+
+                            <h3>Add a Course</h3>
+
+                            <label for="courseName">Course Name:</label>
+                            <input type="text" id="courseName" required>
+
+                            <label for="courseCode">Course Code:</label>
+                            <input type="text" id="courseCode" required>
+
+                            <label for="professor">Professor Name:</label>
+                            <input type="text" id="professor" required>
+
+                            <label for="currentGrade">Current Grade:</label>
+                            <input type="number" id="currentGrade"
+                                min="0" max="100" step="any" required>
+
+                            <button type="submit">Add Course</button>
+
+                        </form>
+                        <!--Course objects displayed using JavaScript-->
+                        <div id="courseList"></div>
+
+                    </section>
                 </main>
             </div>
         </div>
 
+        <script src="js/objects.js"></script>
 
 
     </body>
