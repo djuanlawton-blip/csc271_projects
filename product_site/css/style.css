@@ -210,7 +210,7 @@ img {
     gap: 20px;
 }
 
-/* Individual course cards */
+/* course cards */
 .course-card {
     background-color: #f4f7fc;
     border: 1px solid #164a91;
@@ -225,7 +225,7 @@ img {
     margin-top: 0;
 }
 
-/* Grade input fields */
+/* Grade input field */
 .course-card input {
     width: 80px;
     padding: 8px;
@@ -233,7 +233,7 @@ img {
     border-radius: 5px;
 }
 
-/* Update Grade buttons */
+/* Update Grade button */
 .course-card button {
     background-color: #164a91;
     color: white;
@@ -275,7 +275,7 @@ img {
     align-self: center;
 }
 
-/* Form input fields */
+/* Form input field */
 #courseForm input {
     width: 100%;
     padding: 10px;
