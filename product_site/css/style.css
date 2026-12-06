@@ -196,3 +196,129 @@ img {
         padding: 6px;
     }
 }
+
+/* Course Grade Tracker Section */
+#courseTracker {
+    margin-top: 30px;
+    padding: 20px;
+}
+
+/* Course card layout */
+#courseList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Individual course cards */
+.course-card {
+    background-color: #f4f7fc;
+    border: 1px solid #164a91;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Course headings */
+.course-card h3 {
+    color: #164a91;
+    margin-top: 0;
+}
+
+/* Grade input fields */
+.course-card input {
+    width: 80px;
+    padding: 8px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+}
+
+/* Update Grade buttons */
+.course-card button {
+    background-color: #164a91;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Button hover effect */
+.course-card button:hover {
+    background-color: red;
+    transform: scale(1.05);
+}
+
+/* Add a Course form */
+#courseForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    background-color: #f4f7fc;
+    border: 1px solid #164a91;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+/* Form heading */
+#courseForm h3 {
+    grid-column: 1 / -1;
+    color: #164a91;
+    margin-top: 0;
+}
+
+/* Form labels */
+#courseForm label {
+    font-weight: bold;
+    align-self: center;
+}
+
+/* Form input fields */
+#courseForm input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* Add Course button */
+#courseForm button {
+    grid-column: 1 / -1;
+    background-color: #164a91;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Button hover effect */
+#courseForm button:hover {
+    background-color: red;
+    transform: scale(1.02);
+}
+
+/* Responsive form layout */
+@media (max-width: 600px) {
+    #courseForm {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Remove Course button */
+.course-card .remove-course {
+    background-color: #dc3545;
+    color: white;
+    margin-top: 10px;
+    width: 100%;
+}
+
+/* Remove Course hover effect */
+.course-card .remove-course:hover {
+    background-color: #a71d2a;
+    transform: scale(1.02);
+}
