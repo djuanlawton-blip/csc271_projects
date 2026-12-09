@@ -322,3 +322,237 @@ img {
     background-color: #a71d2a;
     transform: scale(1.02);
 }
+
+/* Task action buttons */
+.completeButton,
+.deleteButton {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    margin: 3px;
+}
+
+.completeButton {
+    background-color: #28a745;
+}
+
+.completeButton:hover {
+    background-color: #218838;
+}
+
+.deleteButton {
+    background-color: #dc3545;
+}
+
+.deleteButton:hover {
+    background-color: #b02a37;
+}
+
+/* Assignment progress bar */
+.progressContainer {
+    width: 100%;
+    height: 25px;
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background-color: #28a745;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+#progressResult {
+    font-size: 20px;
+    font-weight: bold;
+    color: #164a91;
+}
+
+#thoughtFullMessage {
+    font-style: italic;
+}
+
+/* Academic Calendar */
+#calendarTable {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+#calendarTable th {
+    background-color: #164a91;
+    color: white;
+    padding: 12px;
+}
+
+#calendarTable td {
+    height: 80px;
+    border: 1px solid #ccc;
+    text-align: center;
+    vertical-align: top;
+    padding: 10px;
+}
+
+#calendarTable td.today {
+    background-color: #164a91;
+    color: white;
+    font-weight: bold;
+}
+
+/* Calendar navigation */
+.calendarControls {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.calendarControls button {
+    background-color: #164a91;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.calendarControls button:hover {
+    background-color: #103568;
+}
+
+/* Calendar date */
+.calendarDate {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* Tasks displayed inside calendar */
+.calendarTask {
+    font-size: 12px;
+    padding: 6px;
+    margin-top: 5px;
+    border-radius: 5px;
+    color: white;
+    background-color: #164a91;
+    overflow-wrap: anywhere;
+}
+
+/* Class assignments */
+.calendarTask.class {
+    background-color: #164a91;
+}
+
+/* Work tasks */
+.calendarTask.work {
+    background-color: #e67e22;
+}
+
+/* Personal tasks */
+.calendarTask.personal {
+    background-color: #8e44ad;
+}
+
+/* Completed tasks */
+.calendarTask.completedTask {
+    background-color: #28a745;
+    text-decoration: line-through;
+    opacity: 0.8;
+}
+
+/* Student Dashboard */
+#studentDashboard {
+    background-color: #f4f7fc;
+    padding: 25px;
+    border-radius: 12px;
+    margin: 25px 0;
+}
+
+/* Dashboard statistics */
+.dashboardCards {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.dashboardCard {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #ddd;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dashboardCard h3 {
+    font-size: 16px;
+    color: #164a91;
+}
+
+.dashboardCard p {
+    font-size: 32px;
+    font-weight: bold;
+    color: #164a91;
+    margin: 10px 0;
+}
+
+/* Dashboard progress bar */
+#dashboardProgressBar {
+    height: 100%;
+    width: 0%;
+    background-color: #28a745;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+#dashboardPercentage {
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Upcoming tasks */
+#upcomingTasks {
+    list-style: none;
+    padding: 0;
+}
+
+#upcomingTasks li {
+    background-color: white;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    border-left: 4px solid #164a91;
+}
+
+#upcomingTasks li.overdueTask {
+    color: #dc3545;
+    border-left-color: #dc3545;
+}
+
+/* Dashboard navigation */
+.dashboardLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.dashboardLinks a {
+    background-color: #164a91;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.dashboardLinks a:hover {
+    background-color: #103568;
+}

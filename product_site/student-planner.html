@@ -66,16 +66,76 @@ Description: Product website homepage
                     assignments,study schedules and personal activities.
                 </p>
 
+                <!--Student Dashboard-->
+                <section id="studentDashboard">
+
+                    <h2>Your Academic Dashboard</h2>
+
+                    <p>Keep track of your academic progress.</p>
+
+                    <div class="dashboardCards">
+
+                        <div class="dashboardCard">
+                            <h3>Total Tasks</h3>
+                            <p id="dashboardTotal">0</p>
+                        </div>
+
+                        <div class="dashboardCard">
+                            <h3>Completed Tasks</h3>
+                            <p id="dashboardCompleted">0</p>
+                        </div>
+
+                        <div class="dashboardCard">
+                            <h3>Remaining Tasks</h3>
+                            <p id="dashboardRemaining">0</p>
+                        </div>
+
+                        <div class="dashboardCard">
+                            <h3>Enrolled Courses</h3>
+                            <p id="dashboardCourses">0</p>
+                        </div>
+
+                    </div>
+
+                    <h3>Overall Progress</h3>
+
+                    <div class="progressContainer">
+                        <div id="dashboardProgressBar"></div>
+                    </div>
+
+                    <p id="dashboardPercentage">0%</p>
+
+                    <h3>Upcoming Tasks</h3>
+
+                    <ul id="upcomingTasks"></ul>
+
+                    <div class="dashboardLinks">
+
+                        <a href="assignment-dashboard.html">
+                            Assignment Board
+                        </a>
+
+                        <a href="student-calendar.html">
+                            Student Calendar
+                        </a>
+
+                    </div>
+
+                </section>
+
                 <!--Subheading-->
                 <h2>Key Features</h2>
 
              <p>Everything you need to <em>stay on track</em></p>
 
             <ul>
-                <li>Task Management</li>
-                <li>Calendar</li>
-             <li>Schedule</li>
-                <li>Study Sessions</li>
+                <li>Personal Academic Dashboard</li>
+                <li>Task and Assignment Management</li>
+                <li>Automatic Progress Tracking</li>
+                <li>Assignment Priority Planner</li>
+                <li>Interactive Academic Calendar</li>
+                <li>Course Grade Tracker</li>
+                <li>Automatically Saved Tasks and Courses</li>
             </ul>
 
                 <!--Assignment Progress Tracker-->
@@ -135,22 +195,6 @@ Description: Product website homepage
                     <h3>Study Tips</h3>
                     <ul id="studyTips"></ul>
 
-                    <!-- Remaining Assignments -->
-                    <section id="assignmentTracker">
-                        <h3>Remaining Assignments</h3>
-
-                        <label for="assignmentCount">
-                            How many assignments do you have left?
-                        </label>
-
-                        <input type="number" id="assignmentCount" min="0">
-
-                        <button class="calculateButton" type="button" id="showAssignments">
-                            Show Assignments
-                        </button>
-
-                        <ul id="assignmentList"></ul>
-                    </section>
                 </section>
 
 
@@ -160,5 +204,6 @@ Description: Product website homepage
             </div>
         </div>
         <script src="js/forever.js"></script>
+        <script src="js/dashboard.js"></script>
     </body>
 </html>

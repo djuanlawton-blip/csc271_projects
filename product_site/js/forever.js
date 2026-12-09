@@ -14,9 +14,6 @@ const grade_weight = document.getElementById("gradeWeight");
 const difficulty = document.getElementById("difficulty");
 const check_Priority = document.getElementById("calculateButton");
 const priority_Result = document.getElementById("priorityResult");
-const assignmentCount = document.getElementById("assignmentCount");
-const showAssignments = document.getElementById("showAssignments");
-const assignmentList = document.getElementById("assignmentList");
 
 // loops
 check_Priority.addEventListener("click", function(){
@@ -65,41 +62,6 @@ for(var i = 0; i < tips.length; i++){
     
     Studytips.appendChild(item);
 }
-
-// Show remaining assignments when button is clicked
-showAssignments.addEventListener("click", function() {
-
-    // Get number of remaining assignments
-    var remaining = Number(assignmentCount.value);
-    var count = 1;
-
-    // Clear previous assignments
-    assignmentList.innerHTML = "";
-
-    // Check for invalid input
-    if (assignmentCount.value === "" ||
-        !Number.isInteger(remaining) ||
-        remaining < 0) {
-        assignmentList.textContent = "Please enter a valid number.";
-        return;
-    }
-
-    // Create a list of remaining assignments until the number of assignments entered is reached.
-    while (count <= remaining) {
-
-        var item = document.createElement("li");
-
-        item.textContent = "Assignment " + count;
-
-        assignmentList.appendChild(item);
-
-        count++;
-    }
-
-    if (remaining === 0) {
-        assignmentList.textContent = "All assignments completed!";
-    }
-});
 
 // NodeList Loop
 
