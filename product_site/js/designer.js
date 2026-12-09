@@ -4,77 +4,54 @@ Date: November 1, 2026
 Description: Assignment Progress Tracker for StudySync
 */
 
-// Select html elements
-const total_input = document.getElementById("totalAssignments");
-const completed_input = document.getElementById("completedAssignments");
-const result = document.getElementById("progressResult");
-const message = document.getElementById("progressMessage");
-const t_message = document.getElementById("thoughtFullMessage")
+// Function: Automatically update assignment progress
+// Parameter: taskList - array of student tasks
+function updateAssignmentProgress(taskList) {
 
-// selecting element using the other dom methods
-const description = document.getElementsByClassName("progress_des");
-const headings = document.getElementsByTagName("h2");
-const button = document.querySelector("#calculateButton");
+    // Select HTML elements
+    const totalInput = document.getElementById("totalAssignments");
+    const completedInput = document.getElementById("completedAssignments");
+    const result = document.getElementById("progressResult");
+    const message = document.getElementById("progressMessage");
+    const progressBar = document.getElementById("progressBar");
+    const encouragement = document.getElementById("thoughtFullMessage");
 
-// store string
-var tracker_name = "Assignment Progress Tracker";
+    // Calculate task totals
+    var total = taskList.length;
 
-// Update tracker heading
-headings[1].textContent = tracker_name;
+    var completed = taskList.filter(task => task.complete).length;
 
-// update the description
-description[0].textContent = "Enter your assignment number to track your progress.";
-
-// Calculate progress when button is clicked
-button.addEventListener("click", function(){
-    // store number inputs
-    var total = Number(total_input.value);
-    var completed = Number(completed_input.value);
-
-    // Check for empty inputs
-    if (total_input.value === "" || completed_input.value === "") {
-        result.textContent = "Please enter both numbers.";
-        message.textContent = "";
-        t_message.textContent = "";
-        return;
-    }
-
-    // Check for invalid numbers
-    if (!Number.isInteger(total) || !Number.isInteger(completed) ||
-        total <= 0 || completed < 0 || completed > total) {
-        result.textContent = "Please enter valid assignment numbers.";
-        message.textContent = "";
-        t_message.textContent = "";
-        return;
-    }
-
-    // Calculate assignment progress
-    var percentage = (completed / total) * 100;
     var remaining = total - completed;
 
-    // Display completion percentage
+    // Calculate completion percentage
+    var percentage = total === 0
+        ? 0
+        : (completed / total) * 100;
+
+    // Update the webpage
+    totalInput.textContent = total;
+    completedInput.textContent = completed;
+
+    message.textContent = "Remaining Tasks: " + remaining;
+
     result.textContent = "Progress: " + percentage.toFixed(1) + "%";
 
-    // Display remaining assignments using innerHTML
-    message.innerHTML = "<strong>Assignments Remaining:</strong> " + remaining;
+    progressBar.style.width = percentage + "%";
 
     // Display encouragement based on progress
-    if (percentage === 0) {
-        t_message.textContent = "Wake up, warrior! Your journey across the Grand Line of Homework begins today. Set sail!";
+    if (total === 0) {
+        encouragement.textContent = "Add a task to get started!";
     }
-    else if (percentage <= 25) {
-        t_message.textContent = "Raise the Jolly Roger, warrior! The S.S. Procrastination has officially left the dock!";
+    else if (percentage === 100) {
+        encouragement.textContent = "Great job! All tasks completed!";
     }
-    else if (percentage <= 50) {
-        t_message.textContent = "Keep sailing, warrior! Even a Sea King can't stop someone armed with the legendary Homework-Haki!";
+    else if (percentage >= 75) {
+        encouragement.textContent = "Almost there! Keep going!";
     }
-    else if (percentage <= 75) {
-        t_message.textContent = "You're past the halfway point, warrior! Your Observation Haki can finally sense the weekend!";
-    }
-    else if (percentage < 100) {
-        t_message.textContent = "The final assignment approaches, warrior! Activate Gear Fifth and defeat the Deadline Admiral!";
+    else if (percentage >= 50) {
+        encouragement.textContent = "You're halfway there!";
     }
     else {
-        t_message.textContent = "THE ONE PIECE IS REAL, warrior! You've conquered the Grand Line of Homework! Your legendary treasure is a nap!";
+        encouragement.textContent = "Keep working toward your goals!";
     }
-});
+}

@@ -65,8 +65,23 @@ const course2 = new Course(
     94
 );
 
+// Load saved courses from local storage
+const savedCourses = JSON.parse(localStorage.getItem("courses"));
+
 // Array to store all Course objects
-const courses = [course1, course2];
+const courses = savedCourses !== null
+    ? savedCourses.map(course => new Course(
+        course.courseName,
+        course.courseCode,
+        course.professor,
+        course.currentGrade
+    ))
+    : [course1, course2];
+
+// Function: Save courses to local storage
+function saveCourses() {
+    localStorage.setItem("courses", JSON.stringify(courses));
+}
 
 // Test the Course objects and their methods
 console.log(course1.getCourseInfo());
@@ -138,7 +153,11 @@ function displayCourses() {
                 }
 
                 course.updateGrade(newGrade);
-                displayCourses();
+
+                    // Save the updated grade
+                    saveCourses();
+
+                    displayCourses();
 
             });
 
@@ -150,6 +169,9 @@ function displayCourses() {
                 if (confirm("Are you sure you want to remove this course?")) {
 
                     courses.splice(index, 1);
+                    // Save the remaining courses
+                    saveCourses();
+                    
                     displayCourses();
 
                 }
@@ -199,6 +221,9 @@ courseForm.addEventListener("submit", function(event) {
 
     // Add the new object to the array
     courses.push(newCourse);
+
+    // Save the updated course list
+    saveCourses();
 
     // Display the updated course list
     displayCourses();

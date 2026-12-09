@@ -65,59 +65,38 @@ Description: Product website Calendar
 
                 <main>
                     <!--Section for the calendar-->
-                    <section id = calendar>
+                    <section id="calendar">
+
                         <!--Heading for the month-->
-                        <h2>April 2026</h2>
-                        <!--Back button-->
-                        <button>Back</button>
-                        <!--Forward button-->
-                        <button>Forward</button>
+                        <h2 id="calendarMonth"></h2>
+
+                        <!--Calendar navigation buttons-->
+                        <div class="calendarControls">
+                            <button id="prevMonth">Back</button>
+                            <button id="todayButton">Today</button>
+                            <button id="nextMonth">Forward</button>
+                        </div>
+
                         <!--Calendar table-->
-                        <table>
-                            <tr>
-                                <th>Sun</th>
-                                <th>Mon</th>
-                                <th>Tue</th>
-                                <th>Wed</th>
-                                <th>Thu</th>
-                                <th>Fri</th>
-                                <th>Sat</th>
-                            </tr>
+                        <table id="calendarTable">
 
-                            <tr>
-                                <td></td>
-                                <td></td>
-                                <td>1</td>
-                                <td>2</td>
-                                <td>3</td>
-                                <td>4</td>
-                                <td>5</td>
-                                
-                            </tr>
+                            <thead>
+                                <tr>
+                                    <th>Sun</th>
+                                    <th>Mon</th>
+                                    <th>Tue</th>
+                                    <th>Wed</th>
+                                    <th>Thu</th>
+                                    <th>Fri</th>
+                                    <th>Sat</th>
+                                </tr>
+                            </thead>
 
-                            <tr>
-                                <td>6</td>
-                                <td>7</td>
-                                <td>8</td>
-                                <td>9</td>
-                                <td>10</td>
-                                <td>11</td>
-                                <td>12</td>
-                                
-                            </tr>
-
-                            <tr>
-                                <td>13</td>
-                                <td>14</td>
-                                <td>15</td>
-                                <td>16</td>
-                                <td>17</td>
-                                <td>18</td>
-                                <td>19</td>
-                                
-                            </tr>
+                            <!--JavaScript generates calendar dates here-->
+                            <tbody id="calendarBody"></tbody>
 
                         </table>
+
                     </section>
                     <!--Today's events section-->
                     <section>
@@ -171,6 +150,7 @@ Description: Product website Calendar
         </div>
 
         <script src="js/objects.js"></script>
+        <script src="js/calendar.js"></script>
 
 
     </body>

@@ -60,18 +60,33 @@ taskForm.addEventListener("submit", function(event) {
     }
 });
 
-// Varables
-var tasks = [];
-var next_TaskId = 1;
+// Variables
+// Load previously saved tasks from local storage
+var tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+// Generate a unique ID for each new task
+var next_TaskId = tasks.length > 0
+    ? Math.max(...tasks.map(task => task.id)) + 1
+    : 1;
+
+// Function to save tasks to local storage
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
 
 
 // Display function.
-// Purpose: Display a message when the task system loads.
-// This function has no peramater or return value.
-function displayMessage(){
-    alert("🏴‍☠️ Ahoy, future Pirate King! Welcome aboard StudySync! Your journey to conquer assignments, defeat deadlines, and discover academic success starts here. Set your course, organize your tasks, and sail toward your goals. The One Piece awaits!"
-        
-    );
+// Purpose: Display a welcome message when the task system loads.
+// This function has no parameters or return value.
+function displayMessage() {
+
+    // One Piece themed message (disabled until after presentation)
+    /*
+    alert("🏴‍☠️ Ahoy, future Pirate King! Welcome aboard StudySync! Your journey to conquer assignments, defeat deadlines, and discover academic success starts here. Set your course, organize your tasks, and sail toward your goals. The One Piece awaits!");
+    */
+
+    // Standard welcome message
+    alert("Welcome to StudySync! Organize your assignments, track your progress, manage your deadlines, and stay on top of your academic goals.");
 }
 
 // Function Validate task
@@ -105,6 +120,9 @@ function addTask(task_name, task_duedate,task_type){
     };
 
     tasks.push(task);
+    
+    // Save the updated task list
+    saveTasks();
 
     console.log("Added task:", task);
 
@@ -121,10 +139,29 @@ function sortTasksByDueDate(tasks){
     });
 }
 
-// Function: Display tasks
-// Purpose: Display tasks in the HTML table.
+// Function: Mark a task as complete or incomplete
+// Parameter: taskId - ID of the selected task
+function markTaskComplete(taskId) {
+    const task = tasks.find(task => task.id === taskId);
+
+    if (task) {
+        task.complete = !task.complete;
+        saveTasks();
+        displayTasks(tasks);
+    }
+}
+
+// Function: Delete a task from the task list
+// Parameter: taskId - ID of the selected task
+function deleteTask(taskId) {
+    tasks = tasks.filter(task => task.id !== taskId);
+
+    saveTasks();
+    displayTasks(tasks);
+}
+
+// Function: Display tasks in the HTML table
 // Parameter: taskList - array of tasks
-// Return Value: None
 function displayTasks(taskList) {
 
     const taskTable = document.getElementById("taskList");
@@ -149,12 +186,51 @@ function displayTasks(taskList) {
         const typeCell = document.createElement("td");
         typeCell.textContent = task.type;
 
+        // Create a cell for the action buttons
+        const actionCell = document.createElement("td");
+
+        // Create Complete button
+        const completeButton = document.createElement("button");
+
+        completeButton.textContent = task.complete
+            ? "Undo" : "Complete";
+
+        completeButton.className = "completeButton";
+
+        completeButton.addEventListener("click", function() {
+            markTaskComplete(task.id);
+        });
+
+        // Create Delete button
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "deleteButton";
+
+        deleteButton.addEventListener("click", function() {
+            deleteTask(task.id);
+        });
+
+        // Style completed tasks
+        if (task.complete) {
+            nameCell.style.textDecoration = "line-through";
+            nameCell.style.color = "green";
+        }
+
+        // Add buttons to the action cell
+        actionCell.appendChild(completeButton);
+        actionCell.appendChild(deleteButton);
+
+        // Add cells to the table row
         row.appendChild(nameCell);
         row.appendChild(dateCell);
         row.appendChild(typeCell);
+        row.appendChild(actionCell);
 
         taskTable.appendChild(row);
     });
+    // Automatically update assignment progress
+    updateAssignmentProgress(taskList);
 }
 // Focus event that tells the user what they need to enter.
 taskNameInput.addEventListener("focus", function() {
@@ -173,7 +249,8 @@ taskNameInput.addEventListener("blur", function() {
     }
 });
 
-// Display load function
+// Display saved tasks when the webpage loads
 window.addEventListener("load", function() {
     displayMessage();
+    displayTasks(tasks);
 });
