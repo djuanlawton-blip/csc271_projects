@@ -38,7 +38,7 @@ function updateDashboard() {
         ? 0
         : Math.round((completed / total) * 100);
 
-    // Update dashboard statistics
+    // Update dashboard stats
     document.getElementById("dashboardTotal")
         .textContent = total;
 
