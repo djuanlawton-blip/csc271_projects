@@ -32,26 +32,26 @@ function updateAssignmentProgress(taskList) {
     totalInput.textContent = total;
     completedInput.textContent = completed;
 
-    message.textContent = "Remaining Tasks: " + remaining;
+    message.textContent = "Remaining Missions: " + remaining;
 
-    result.textContent = "Progress: " + percentage.toFixed(1) + "%";
+    result.textContent = "Voyage Progress: " + percentage.toFixed(1) + "%";
 
     progressBar.style.width = percentage + "%";
 
     // Display encouragement based on progress
     if (total === 0) {
-        encouragement.textContent = "Add a task to get started!";
+        encouragement.textContent = "Add a mission to begin your voyage!";
     }
     else if (percentage === 100) {
-        encouragement.textContent = "Great job! All tasks completed!";
+        encouragement.textContent = "Congratulations, Captain! All missions completed!";
     }
     else if (percentage >= 75) {
-        encouragement.textContent = "Almost there! Keep going!";
+        encouragement.textContent = "Land is in sight! Keep sailing!";
     }
     else if (percentage >= 50) {
-        encouragement.textContent = "You're halfway there!";
+        encouragement.textContent = "You're halfway through your voyage!";
     }
     else {
-        encouragement.textContent = "Keep working toward your goals!";
+        encouragement.textContent = "Stay the course, Captain!";
     }
 }

@@ -1,150 +1,122 @@
+
 /*
 Name: D'juan Lawton
-Date: October 17, 2026
-Description: Stylesheet for the StudySync website pages
+Description: One Piece-inspired stylesheet for StudySync.
 */
 
-/* General page styling */
+/* Import pirate theme*/
+
+@import url('https://fonts.googleapis.com/css2?family=Pirata+One&display=swap');
+
+/* 1. Theme Variables */
+:root {
+    --primary: #9f2027;
+    --secondary: #203b50;
+    --accent: #d9ab45;
+    --background: #f5e9d2;
+    --surface: #fffaf0;
+    --white: #ffffff;
+    --text: #203b50;
+    --border: #d8c5a0;
+    --success: #367b56;
+    --danger: #b02a37;
+    --radius: 8px;
+    --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. General Page Styling */
 body {
-    background-color: #f4f8fc;
+    background-color: var(--background);
+    background-image: url("../images/backgroundmap.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     font-family: Arial, Helvetica, sans-serif;
-    color: #253858;
+    color: var(--text);
     margin: 20px;
 }
 
-/* Header styling */
+h1, h2 {
+    font-family: 'Pirata One', Georgia, serif;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: 36px;
+    color: var(--primary);
+}
+
+h2 {
+    font-size: 28px;
+    color: var(--secondary);
+}
+
+h1, h2, h3, .header a {
+    font-family: 'Pirata One', Georgia, serif;
+    letter-spacing: 1px;
+}
+
+p {
+    font-size: 16px;
+    color: var(--text);
+}
+
+/* 3. Header and Navigation */
 .header {
     overflow: hidden;
-    background-color: #164a91;
+    background-color: var(--primary);
+    border-bottom: 4px solid var(--accent);
     padding: 15px;
 }
 
-/* Header links */
-.header a:link,
-.header a:visited {
+.header a {
     float: left;
-    color: white;
+    color: var(--white);
     text-align: center;
     padding: 12px 16px;
     text-decoration: none;
     font-size: 16px;
+    padding: 24px 16px;
 }
 
-/* Header hover effect */
 .header a:hover,
-.header a:visited:hover {
-    background-color: white;
-    color: red;
+.header a.active {
+    background-color: var(--accent);
+    color: var(--secondary);
 }
 
-/* Link click effect */
-.header a:active,
-.header a:visited:active {
-    background-color: #0b2f60;
-    color: red;
+.header a:active {
+    background-color: var(--secondary);
+    color: var(--white);
 }
 
-/* Current page */
-.header a.active:link,
-.header a.active:visited {
-    background-color: white;
-    color: #164a91;
+.header-logo {
+    float: left;
+    width: 110px;
+    height: auto;
+    margin: 0 15px 0 0;
 }
 
-/* Content wrapper */
+/* 4. Content Layout and Media */
 .content-wrapper {
     display: flow-root;
     width: 100%;
 }
 
-/* Main content */
 .content {
     float: left;
     width: 90%;
     max-width: 1000px;
-    margin: 20px 5%;
+    margin: 20px max(5%, calc((100% - 1000px) / 2));
     padding: 20px;
-    background-color: white;
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
     box-sizing: border-box;
+    overflow-wrap: break-word;
 }
 
-/* Header logo */
-.header-logo {
-    float: left;
-    width: 45px;
-    height: auto;
-    margin: 0 15px 0 0;
-}
-
-/* Main page headings */
-h1 {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 28px;
-    color: #164a91;
-}
-
-/* Paragraph styling */
-p {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
-    color: #444444;
-}
-
-/* Calendar styling */
-#calendar {
-    background-color: white;
-    padding: 20px;
-    border: 1px solid #dddddd;
-}
-
-/* Event styling */
-.event {
-    background-color: #dceaff;
-    color: #164a91;
-    padding: 5px;
-    border-radius: 4px;
-}
-
-/* Calendar table styling */
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-/* Calendar cells */
-th, td {
-    border: 1px solid #dddddd;
-    padding: 12px;
-    text-align: center;
-}
-
-/* Buttons */
-button {
-    background-color: #1665c1;
-    color: white;
-    padding: 10px;
-    border: none;
-    border-radius: 5px;
-}
-
-/* Button Styling */
-.calculateButton {
-    background-color: #164a91;
-    color: white;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-/* Button Hover Animation */
-.calculateButton:hover {
-    background-color: red;
-    transform: scale(1.05) translateY(-3px);
-}
-
-/* Image styling */
 img {
     float: left;
     margin: 10px 20px 10px 0;
@@ -152,218 +124,178 @@ img {
     height: auto;
 }
 
-/* Dashboard task section */
-.dashboard-tasks {
-    clear: both;
-    padding-top: 10px;
+iframe {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
 }
 
-
-/* Design for mobile screens */
-@media screen and (max-width: 600px) {
-
-    /* Header links */
-    .header a:link,
-    .header a:visited {
-        float: none;
-        display: block;
-        text-align: left;
-    }
-
-    /* Main content */
-    .content {
-        float: none;
-        width: 100%;
-        max-width: none;
-        margin: 0;
-        padding: 15px;
-        font-size: 18px;
-    }
-
-    /* Paragraphs on mobile */
-    .content p {
-        font-size: 18px;
-    }
-
-    /* Images on mobile */
-    img {
-        max-width: 100%;
-        height: auto;
-    }
-
-    /* Calendar table on mobile */
-    th, td {
-        padding: 6px;
-    }
-}
-
-/* Course Grade Tracker Section */
-#courseTracker {
-    margin-top: 30px;
-    padding: 20px;
-}
-
-/* Course card layout */
-#courseList {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-}
-
-/* course cards */
-.course-card {
-    background-color: #f4f7fc;
-    border: 1px solid #164a91;
-    border-radius: 10px;
-    padding: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-/* Course headings */
-.course-card h3 {
-    color: #164a91;
-    margin-top: 0;
-}
-
-/* Grade input field */
-.course-card input {
-    width: 80px;
-    padding: 8px;
-    border: 1px solid #aaa;
-    border-radius: 5px;
-}
-
-/* Update Grade button */
-.course-card button {
-    background-color: #164a91;
-    color: white;
-    padding: 10px 15px;
+/* 5. Buttons and Forms */
+button,
+.calculateButton,
+.dashboardLinks a {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 12px 20px;
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius);
     cursor: pointer;
-    transition: 0.3s;
+    transition: background-color 0.3s ease;
 }
 
-/* Button hover effect */
-.course-card button:hover {
-    background-color: red;
-    transform: scale(1.05);
+button:hover,
+.calculateButton:hover,
+.dashboardLinks a:hover {
+    background-color: var(--secondary);
 }
 
-/* Add a Course form */
-#courseForm {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    background-color: #f4f7fc;
-    border: 1px solid #164a91;
-    border-radius: 10px;
-    padding: 20px;
-    margin-bottom: 25px;
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
 }
 
-/* Form heading */
-#courseForm h3 {
-    grid-column: 1 / -1;
-    color: #164a91;
-    margin-top: 0;
-}
-
-/* Form labels */
-#courseForm label {
-    font-weight: bold;
-    align-self: center;
-}
-
-/* Form input field */
+.course-card input,
 #courseForm input {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #aaa;
+    padding: 8px;
+    border: 1px solid var(--border);
     border-radius: 5px;
     box-sizing: border-box;
 }
 
-/* Add Course button */
-#courseForm button {
-    grid-column: 1 / -1;
-    background-color: #164a91;
-    color: white;
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-/* Button hover effect */
-#courseForm button:hover {
-    background-color: red;
-    transform: scale(1.02);
-}
-
-/* Responsive form layout */
-@media (max-width: 600px) {
-    #courseForm {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Remove Course button */
-.course-card .remove-course {
-    background-color: #dc3545;
-    color: white;
-    margin-top: 10px;
+#courseForm input {
     width: 100%;
 }
 
-/* Remove Course hover effect */
-.course-card .remove-course:hover {
-    background-color: #a71d2a;
-    transform: scale(1.02);
+.course-card input {
+    width: 80px;
 }
 
-/* Task action buttons */
 .completeButton,
 .deleteButton {
     padding: 8px 12px;
-    border: none;
-    border-radius: 5px;
-    color: white;
-    cursor: pointer;
     margin: 3px;
 }
 
 .completeButton {
-    background-color: #28a745;
+    background-color: var(--success);
 }
 
 .completeButton:hover {
-    background-color: #218838;
+    background-color: #285c40;
 }
 
-.deleteButton {
-    background-color: #dc3545;
+.deleteButton,
+.course-card .remove-course {
+    background-color: var(--danger);
 }
 
-.deleteButton:hover {
-    background-color: #b02a37;
+.deleteButton:hover,
+.course-card .remove-course:hover {
+    background-color: #781923;
 }
 
-/* Assignment progress bar */
+/* 6. Tables and Academic Calendar */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background-color: var(--secondary);
+    color: var(--white);
+}
+
+#calendar {
+    background-color: var(--surface);
+    padding: 20px;
+    border: 1px solid var(--border);
+}
+
+#calendarTable {
+    table-layout: fixed;
+    margin-top: 15px;
+}
+
+#calendarTable td {
+    height: 80px;
+    vertical-align: top;
+    padding: 10px;
+}
+
+#calendarTable td.today {
+    background-color: var(--accent);
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+.calendarControls {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.calendarDate {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.event,
+.calendarTask {
+    padding: 6px;
+    border-radius: 5px;
+    background-color: var(--secondary);
+    color: var(--white);
+}
+
+.calendarTask {
+    font-size: 12px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.calendarTask.class {
+    background-color: var(--secondary);
+}
+
+.calendarTask.work {
+    background-color: #a85416;
+}
+
+.calendarTask.personal {
+    background-color: #8e44ad;
+}
+
+.calendarTask.completedTask {
+    background-color: var(--success);
+    text-decoration: line-through;
+}
+
+/* 7. Assignment Progress Tracker */
 .progressContainer {
     width: 100%;
     height: 25px;
-    background-color: #e0e0e0;
+    background-color: var(--border);
     border-radius: 10px;
     overflow: hidden;
     margin: 15px 0;
 }
 
-#progressBar {
+#progressBar,
+#dashboardProgressBar {
     width: 0%;
     height: 100%;
-    background-color: #28a745;
+    background-color: var(--success);
     border-radius: 10px;
     transition: width 0.4s ease;
 }
@@ -371,146 +303,101 @@ img {
 #progressResult {
     font-size: 20px;
     font-weight: bold;
-    color: #164a91;
+    color: var(--primary);
 }
 
 #thoughtFullMessage {
     font-style: italic;
 }
 
-/* Academic Calendar */
-#calendarTable {
+/* 8. Course Grade Tracker */
+#courseTracker {
+    margin-top: 30px;
+    padding: 20px;
+}
+
+#courseList,
+.dashboardCards {
+    display: grid;
+    gap: 20px;
+}
+
+#courseList {
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+}
+
+.course-card,
+#courseForm,
+.dashboardCard {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.course-card h3,
+#courseForm h3,
+.dashboardCard h3 {
+    color: var(--primary);
+    margin-top: 0;
+}
+
+#courseForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+#courseForm h3,
+#courseForm button {
+    grid-column: 1 / -1;
+}
+
+#courseForm label {
+    font-weight: bold;
+    align-self: center;
+}
+
+.course-card .remove-course {
+    margin-top: 10px;
     width: 100%;
-    table-layout: fixed;
-    border-collapse: collapse;
-    margin-top: 15px;
 }
 
-#calendarTable th {
-    background-color: #164a91;
-    color: white;
-    padding: 12px;
-}
-
-#calendarTable td {
-    height: 80px;
-    border: 1px solid #ccc;
-    text-align: center;
-    vertical-align: top;
-    padding: 10px;
-}
-
-#calendarTable td.today {
-    background-color: #164a91;
-    color: white;
-    font-weight: bold;
-}
-
-/* Calendar navigation */
-.calendarControls {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
-.calendarControls button {
-    background-color: #164a91;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.calendarControls button:hover {
-    background-color: #103568;
-}
-
-/* Calendar date */
-.calendarDate {
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-/* Tasks displayed inside calendar */
-.calendarTask {
-    font-size: 12px;
-    padding: 6px;
-    margin-top: 5px;
-    border-radius: 5px;
-    color: white;
-    background-color: #164a91;
-    overflow-wrap: anywhere;
-}
-
-/* Class assignments */
-.calendarTask.class {
-    background-color: #164a91;
-}
-
-/* Work tasks */
-.calendarTask.work {
-    background-color: #e67e22;
-}
-
-/* Personal tasks */
-.calendarTask.personal {
-    background-color: #8e44ad;
-}
-
-/* Completed tasks */
-.calendarTask.completedTask {
-    background-color: #28a745;
-    text-decoration: line-through;
-    opacity: 0.8;
-}
-
-/* Student Dashboard */
+/* 9. Student Dashboard */
 #studentDashboard {
-    background-color: #f4f7fc;
+    background-color: var(--background);
     padding: 25px;
-    border-radius: 12px;
+    border-radius: var(--radius);
     margin: 25px 0;
 }
 
-/* Dashboard statistics */
 .dashboardCards {
-    display: grid;
     grid-template-columns:
         repeat(auto-fit, minmax(140px, 1fr));
-    gap: 15px;
     margin: 20px 0;
 }
 
 .dashboardCard {
-    background-color: white;
-    padding: 20px;
-    border-radius: 10px;
     text-align: center;
-    border: 1px solid #ddd;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
 }
 
 .dashboardCard h3 {
     font-size: 16px;
-    color: #164a91;
 }
 
 .dashboardCard p {
     font-size: 32px;
     font-weight: bold;
-    color: #164a91;
+    color: var(--primary);
     margin: 10px 0;
 }
 
-/* Dashboard progress bar */
-#dashboardProgressBar {
-    height: 100%;
-    width: 0%;
-    background-color: #28a745;
-    border-radius: 10px;
-    transition: width 0.4s ease;
+.dashboard-tasks {
+    clear: both;
+    padding-top: 10px;
 }
 
 #dashboardPercentage {
@@ -518,26 +405,24 @@ img {
     text-align: center;
 }
 
-/* Upcoming tasks */
 #upcomingTasks {
     list-style: none;
     padding: 0;
 }
 
 #upcomingTasks li {
-    background-color: white;
+    background-color: var(--surface);
     padding: 12px;
     margin-bottom: 8px;
     border-radius: 5px;
-    border-left: 4px solid #164a91;
+    border-left: 4px solid var(--accent);
 }
 
 #upcomingTasks li.overdueTask {
-    color: #dc3545;
-    border-left-color: #dc3545;
+    color: var(--danger);
+    border-left-color: var(--danger);
 }
 
-/* Dashboard navigation */
 .dashboardLinks {
     display: flex;
     flex-wrap: wrap;
@@ -546,13 +431,62 @@ img {
 }
 
 .dashboardLinks a {
-    background-color: #164a91;
-    color: white;
-    padding: 12px 20px;
-    border-radius: 8px;
     text-decoration: none;
 }
 
-.dashboardLinks a:hover {
-    background-color: #103568;
+/* 10. Responsive Design */
+@media screen and (max-width: 600px) {
+    body {
+        margin: 10px;
+    }
+
+    .header a {
+        float: none;
+        display: block;
+        text-align: left;
+    }
+
+    .header-logo {
+        float: none;
+    }
+
+    .content {
+        float: none;
+        width: 100%;
+        margin: 15px 0;
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    th, td,
+    #calendarTable th,
+    #calendarTable td {
+        padding: 5px;
+        font-size: 12px;
+    }
+
+    #courseForm,
+    .dashboardCards {
+        grid-template-columns: 1fr;
+    }
+
+    #courseTracker,
+    #studentDashboard,
+    #calendar {
+        padding: 10px;
+    }
+
+    .calendarTask {
+        font-size: 10px;
+        padding: 3px;
+    }
+
+    .calendarControls button {
+        padding: 8px;
+    }
+
+    img {
+        float: none;
+        margin: 10px 0;
+    }
 }
