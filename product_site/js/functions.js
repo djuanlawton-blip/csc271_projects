@@ -81,12 +81,10 @@ function saveTasks() {
 function displayMessage() {
 
     // One Piece themed message (disabled until after presentation)
-    /*
+    
     alert("🏴‍☠️ Ahoy, future Pirate King! Welcome aboard StudySync! Your journey to conquer assignments, defeat deadlines, and discover academic success starts here. Set your course, organize your tasks, and sail toward your goals. The One Piece awaits!");
-    */
+    
 
-    // Standard welcome message
-    alert("Welcome to StudySync! Organize your assignments, track your progress, manage your deadlines, and stay on top of your academic goals.");
 }
 
 // Function Validate task

@@ -10,7 +10,7 @@ Description: Product website Dashboard
          <meta charset="UTF-8">
 
         <!--Title-->
-        <Title>StudySync | Student Assignment Dashboard</Title>
+        <title>StudySync | Mission Board - Assignment Tracker</title>
         <!--Meta-->
         <meta name="description" content="Use the StudySync assignment dashboard to organize homework, track assignments, and stay on top of important college deadlines.">
 
@@ -41,29 +41,29 @@ Description: Product website Dashboard
     <body>
         <div class="header">
             <img class="header-logo"
-                src="images/Logo.png"
+                src="images/strawhat logo.png"
                 alt="StudySync logo">
 
             <a href="student-planner.html">Student Planner</a>
-            <a href="assignment-dashboard.html" class="active">Assignment Board</a>
-            <a href="student-calendar.html">Student Calendar</a>
+            <a href="assignment-dashboard.html" class="active">Mission Board</a>
+            <a href="student-calendar.html">Voyage Calendar</a>
             
             
         </div>
         
         <div class = "content-wrapper">
             <div class = "content">
-                <!--Main Heading-->
-                <h1> StudySync Assignment Dashboard</h1>
+                <!-- Main Heading -->
+                <h1>StudySync - Mission Board</h1>
 
                 <hr>
-                <!--A paragraph that describes what StudySync does-->
+
                 <p>
-                    The StudySync assignment dashboard <strong>helps students
-                    keep track of homework and upcoming assignments</strong>.
-                    With our online assignment organizer, students
-                    can manage their schoolwork and stay on top
-                    of important deadlines.
+                    Every captain has missions to complete! Use the StudySync
+                    Mission Board to <strong>organize your homework, conquer
+                    assignments, and stay ahead of important deadlines.</strong>
+                    Complete your missions one at a time as you sail toward
+                    academic success.
                 </p>
 
                 
@@ -80,12 +80,12 @@ Description: Product website Dashboard
                     <p></p>
                 <div class = "dashboard-tasks">
                     <!--All of the users upcoming Tasks-->
-                    <h2>Track Your Homework and Assignment</h2>
+                    <h2>Your Academic Missions</h2>
 
                     <table>
                         <thead>
                             <tr>
-                                <th>Tasks</th>
+                                <th>Missions</th>
                                 <th>Due Date</th>
                                 <th>Category</th>
                                 <th>Actions</th>
@@ -101,18 +101,18 @@ Description: Product website Dashboard
                 <!--Assignment Progress Tracker-->
                 <div class="progress_tracker">
 
-                    <h2>Assignment Progress Tracker</h2>
+                    <h2>Voyage Progress</h2>
 
                     <p class="progress_des">
-                        Track your progress as you complete your tasks.
+                        Track your voyage as you complete your academic missions.
                     </p>
 
                     <p>
-                        Total Tasks: <span id="totalAssignments">0</span>
+                        Total Missions: <span id="totalAssignments">0</span>
                     </p>
 
                     <p>
-                        Completed Tasks: <span id="completedAssignments">0</span>
+                        Completed Missions: <span id="completedAssignments">0</span>
                     </p>
 
                     <p id="progressMessage"></p>
@@ -127,10 +127,10 @@ Description: Product website Dashboard
 
                 </div>
                 <!--Form to Add a Task-->
-                <h2>Add a Task</h2>
+                <h2>Add a Mission</h2>
 
                 <form id="taskForm" novalidate>
-                    <label for="Task">Task Name:</label>
+                    <label for="Task">Mission Name:</label>
                     <input type="Text" id="Task" name="Task" required>
                     <!--Task Feedback Section-->
                     <p id = "taskFeedback"></p>
@@ -142,7 +142,7 @@ Description: Product website Dashboard
 
                     <br>
 
-                    <p>Task Type:</p>
+                    <p>Mission Type:</p>
 
                     <input type="radio" id="Class" name="type" value="Class" required>
                     <label for="Class">Class</label>
@@ -155,13 +155,13 @@ Description: Product website Dashboard
 
                     <br>
 
-                    <input class="calculateButton" type="submit" value="Add Task">
+                    <input class="calculateButton" type="submit" value="Add Mission">
                     <!--Form Feedback Section-->
                     <p id = "formFeedback"></p>
 
                 </form>
                 <!-- Study Tips Video -->
-                <h2>Study Tips</h2>
+                <h2>Captain's Advice</h2>
 
                 <iframe width="560" 
                 height="315" 

@@ -10,9 +10,9 @@ Description: Product website Calendar
          <meta charset="UTF-8">
 
          <!--Title-->
-        <Title>StudySync | Student Academic Calendar</Title>
+        <title>StudySync | Voyage Calendar - Academic Planner</title>
         <!--Meta-->
-        <meta name="description" content="Stay organized with the StudySync student academic calendar. Manage class schedules, plan study sessions, and keep track of assignment deadlines.">
+        <meta property="og:title" content="StudySync | Voyage Calendar - Academic Planner">
         
         <!-- Open Graph Tags -->
         <meta property="og:title" content="StudySync | Student Academic Calendar">
@@ -42,25 +42,29 @@ Description: Product website Calendar
     <body>
         <div class="header">
             <img class="header-logo"
-                src="images/Logo.png"
+                src="images/strawhat logo.png"
                 alt="StudySync logo">
             <!--Top nav links-->
             <a href="student-planner.html">Student Planner</a>
-            <a href="assignment-dashboard.html">Assignment Board</a>
-            <a href="student-calendar.html" class = "active">Student Calendar</a>
+            <a href="assignment-dashboard.html">Mission Board</a>
+            <a href="student-calendar.html" class="active">Voyage Calendar</a>
+
         </div>
 
         <div class = "content-wrapper">
             <div class = "content">
-                <!--Main Heading-->
-                <h1>Student Academic Calendar</h1>
+                <!-- Main Heading -->
+                <h1>StudySync - Voyage Calendar</h1>
+
                 <hr>
+
                 <p>
-                    <strong>The StudySync student academic calendar helps
-                    students organize their class schedules and
-                    important deadlines</strong>. This academic calendar
-                    makes it easier to plan study sessions and
-                    keep track of upcoming assignments.
+                    Every captain needs to chart their course!
+                    <strong>The StudySync Voyage Calendar helps students
+                    navigate class schedules, assignment deadlines,
+                    and upcoming missions.</strong>
+                    Plan your study sessions and stay on course
+                    throughout your academic adventure.
                 </p>
 
                 <main>
@@ -72,9 +76,9 @@ Description: Product website Calendar
 
                         <!--Calendar navigation buttons-->
                         <div class="calendarControls">
-                            <button id="prevMonth">Back</button>
+                            <button id="prevMonth">Previous</button>
                             <button id="todayButton">Today</button>
-                            <button id="nextMonth">Forward</button>
+                            <button id="nextMonth">Next</button>
                         </div>
 
                         <!--Calendar table-->
@@ -98,26 +102,13 @@ Description: Product website Calendar
                         </table>
 
                     </section>
-                    <!--Today's events section-->
-                    <section>
-                        <h2>Your Class Schedule and Deadlines</h2>
-                        <!--Lists of tasks-->
-                        <ul>
-                            <li class = event>Class-CSC271</li>
-                            <li class = event>Work-Shift</li>
-                            <li class = event>Personal-Take dog to vet</li>
-                        </ul>
-                        <!--View all tasks-->
-                        <h3>View All</h3>
-                    </section>
 
                     <!--Course Grade Tracker Section-->
                     <section id="courseTracker">
 
-                        <h2>Course Grade Tracker</h2>
+                        <h2>Training Log - Course Grade Tracker</h2>
 
-                        <p>Keep track of your courses, professors,
-                            and current grades.</p>
+                        <p>Track your academic training, manage your courses, and monitor your grades as you grow stronger throughout your voyage.</p>
 
                         <!--Form for adding a new course-->
                         <form id="courseForm">
